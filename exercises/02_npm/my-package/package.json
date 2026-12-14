@@ -1,0 +1,10 @@
+{
+  "name": "My Package!",
+  "version": "1",
+  "description": "A tiny package you are about to fix",
+  "main": "index.js",
+  "scripts": {},
+  "dependencies": {
+    "vitest": "^3.0.0"
+  }
+}

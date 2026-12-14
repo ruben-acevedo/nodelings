@@ -1,0 +1,44 @@
+{
+  "name": "nodelings",
+  "version": "1.0.0",
+  "description": "Small exercises to get you used to reading and writing Node.js code, following the roadmap.sh/nodejs path.",
+  "type": "module",
+  "bin": {
+    "nodelings": "bin/nodelings.js"
+  },
+  "scripts": {
+    "start": "node bin/nodelings.js",
+    "check:course": "node scripts/check-course.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.4.1",
+    "commander": "^14.0.0",
+    "dotenv": "^17.2.0",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "fastify": "^5.4.0",
+    "fs-extra": "^11.3.0",
+    "hono": "^4.8.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "pug": "^3.0.3",
+    "winston": "^3.17.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ruben-acevedo/nodelings.git"
+  },
+  "homepage": "https://github.com/ruben-acevedo/nodelings#readme",
+  "keywords": [
+    "nodejs",
+    "course",
+    "exercises",
+    "rustlings",
+    "learning",
+    "roadmap"
+  ]
+}

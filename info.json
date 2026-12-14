@@ -1,0 +1,409 @@
+{
+  "exercises": [
+    {
+      "name": "intro1",
+      "path": "exercises/00_intro/intro1.js",
+      "hint": "Nothing to fix here! Read the output, then delete the `// I AM NOT DONE` line at the top\nof the file. nodelings moves on as soon as the exercise passes AND the marker is gone."
+    },
+    {
+      "name": "intro2",
+      "path": "exercises/00_intro/intro2.js",
+      "hint": "Browsers expose `window` and `document`; Node.js exposes `process`, `global` and `globalThis`.\n`process.versions.node` holds the version string without the leading \"v\" (e.g. \"24.1.0\")."
+    },
+    {
+      "name": "intro3",
+      "path": "exercises/00_intro/intro3.js",
+      "hint": "`node -e \"<code>\"` evaluates a string, `node -p \"<expr>\"` evaluates AND prints the result.\n`spawnSync` gives you `{ status, stdout, stderr }`; stdout is a string because of `encoding: 'utf8'`."
+    },
+    {
+      "name": "modules1",
+      "path": "exercises/01_modules/modules1.cjs",
+      "hint": "`module.exports` of lib/greet.cjs is an object: `{ greet, shout }`.\nUse object destructuring: `const { greet, shout } = require('./lib/greet.cjs');`"
+    },
+    {
+      "name": "modules2",
+      "path": "exercises/01_modules/modules2.cjs",
+      "hint": "`exports` is just a local variable that starts out pointing at `module.exports`.\nRe-assigning `exports = ...` breaks that link; assign to `module.exports` instead."
+    },
+    {
+      "name": "modules3",
+      "path": "exercises/01_modules/modules3.js",
+      "hint": "A default export is imported WITHOUT braces; named exports go INSIDE braces.\nYou can do both at once: `import square, { PI, circleArea } from './lib/shapes.js';`"
+    },
+    {
+      "name": "modules4",
+      "path": "exercises/01_modules/modules4.js",
+      "hint": "Put the `export` keyword in front of a declaration (`export function ...`),\nand use `export default` for the single \"main\" value of the module."
+    },
+    {
+      "name": "modules5",
+      "path": "exercises/01_modules/modules5.js",
+      "hint": "ESM can `import` a CommonJS module: its `module.exports` becomes the default export.\nESM has no `require`, `__dirname` or `__filename`. Use `createRequire(import.meta.url)`,\n`import.meta.dirname` and `import.meta.filename` instead."
+    },
+    {
+      "name": "modules6",
+      "path": "exercises/01_modules/modules6.js",
+      "hint": "Top-level `let`/`const` in a module are local to that module, never global.\nTo create a real global you must attach it to `globalThis` (in Node, `global === globalThis`)."
+    },
+    {
+      "name": "npm1",
+      "path": "exercises/02_npm/npm1.js",
+      "hint": "Semantic versioning: MAJOR.MINOR.PATCH. `^1.2.3` allows anything `>=1.2.3 <2.0.0`.\n`~1.2.3` allows `>=1.2.3 <1.3.0`. For `0.x` versions the caret is stricter: `^0.2.3` means `>=0.2.3 <0.3.0`."
+    },
+    {
+      "name": "npm2",
+      "path": "exercises/02_npm/npm2.js",
+      "hint": "Package names must be lowercase, URL-safe, no spaces (e.g. \"my-package\"). Versions are full semver: \"1.0.0\".\nScripts are run with `npm run <name>`; `npm test` and `npm start` are shortcuts.\nTest tools only matter while developing, so they belong in \"devDependencies\"."
+    },
+    {
+      "name": "npm3",
+      "path": "exercises/02_npm/npm3.js",
+      "hint": "`npm install <pkg>` installs locally into ./node_modules; add `-g` to install globally.\n`-D` (or `--save-dev`) saves to devDependencies. `npx` runs a package binary without installing it globally.\n`npm outdated` lists outdated packages; `npm update` updates within the semver ranges.\n`npm ci` does a clean, exact install from package-lock.json (great for CI)."
+    },
+    {
+      "name": "npm4",
+      "path": "exercises/02_npm/npm4.js",
+      "hint": "Workspaces are declared in the ROOT package.json as an array of folders/globs: \"workspaces\": [\"packages/*\"].\nRun a command in one workspace with `npm run <script> --workspace=<name>` (or `-w <name>`),\nand in every workspace with `--workspaces` (or `-ws`)."
+    },
+    {
+      "name": "errors1",
+      "path": "exercises/03_errors/errors1.js",
+      "hint": "JavaScript has built-in error classes: `Error`, `TypeError`, `RangeError`, `SyntaxError`, `ReferenceError`...\nWrong *type* of argument -> TypeError. Right type but value out of range -> RangeError."
+    },
+    {
+      "name": "errors2",
+      "path": "exercises/03_errors/errors2.js",
+      "hint": "Extend `Error` with `class NotFoundError extends Error { ... }` and call `super(message, options)`.\nSet `this.name` so stack traces show your class name, and add any extra fields (like `statusCode`).\n`new Error('msg', { cause: originalError })` keeps the original error attached as `err.cause`."
+    },
+    {
+      "name": "errors3",
+      "path": "exercises/03_errors/errors3.js",
+      "hint": "System errors come from the operating system and have a `code` such as 'ENOENT' (no such file),\n'EACCES' (permission denied) or 'EADDRINUSE' (port taken). Check `err.code`, not the message.\nOnly swallow the error you expect; rethrow everything else."
+    },
+    {
+      "name": "errors4",
+      "path": "exercises/03_errors/errors4.js",
+      "hint": "`node:assert` throws an `AssertionError` when a check fails. You can use it for runtime invariants too.\n`assert.ok(value, message)`, `assert.equal(a, b, message)`, `assert.strictEqual`, `assert.deepEqual`...\nAssertion errors have `code === 'ERR_ASSERTION'`."
+    },
+    {
+      "name": "errors5",
+      "path": "exercises/03_errors/errors5.js",
+      "hint": "A rejected promise only becomes a catchable error if you `await` it (or attach `.catch`).\nWrap the awaited call in `try { ... } catch (err) { ... }`.\nUnlike `Promise.all`, `Promise.allSettled` never rejects: it tells you which promises failed."
+    },
+    {
+      "name": "errors6",
+      "path": "exercises/03_errors/errors6.js",
+      "hint": "`process.on('uncaughtException', (err) => { ... })` runs when an error escapes every try/catch.\nInside it: log to stderr with `console.error(...)` and exit with `process.exit(code)`.\nThe process state is unknown after an uncaught exception, so always exit — never keep serving."
+    },
+    {
+      "name": "errors7",
+      "path": "exercises/03_errors/errors7.js",
+      "hint": "`err.stack` is a string: first line is \"Name: message\", then one \"    at fn (file:line:col)\" line per frame.\nThe first \"at\" line is the function that threw. Split by '\\n', trim, and strip the \"at \" prefix.\n`Error.captureStackTrace(obj)` adds a `.stack` property to any object."
+    },
+    {
+      "name": "quiz1",
+      "path": "exercises/03_errors/quiz1.js",
+      "hint": "Validate in order: missing file -> ConfigError('config file not found'), invalid JSON (SyntaxError) ->\nConfigError('invalid JSON'), missing/invalid port -> ConfigError('invalid port').\nKeep the original error as `cause`: `new ConfigError('invalid JSON', { cause: err })`."
+    },
+    {
+      "name": "async1",
+      "path": "exercises/04_async/async1.js",
+      "hint": "Node's callback convention is \"error-first\": `callback(err)` on failure, `callback(null, result)` on success.\nReturn right after calling back with an error, so you never call the callback twice."
+    },
+    {
+      "name": "async2",
+      "path": "exercises/04_async/async2.js",
+      "hint": "A promise is created with `new Promise((resolve, reject) => { ... })`.\nInside, call the callback API and resolve/reject from its callback.\n`util.promisify(fn)` does exactly this for any error-first callback function."
+    },
+    {
+      "name": "async3",
+      "path": "exercises/04_async/async3.js",
+      "hint": "`Promise.all` waits for all (rejects on the first failure), `Promise.race` settles with the first\nto settle, `Promise.any` resolves with the first SUCCESS. `timers/promises` has a promise-based `setTimeout`."
+    },
+    {
+      "name": "async4",
+      "path": "exercises/04_async/async4.js",
+      "hint": "`await` inside a for-loop runs things one after another (sequential).\nStart all the promises first, then `await Promise.all(...)` to run them at the same time (concurrent)."
+    },
+    {
+      "name": "async5",
+      "path": "exercises/04_async/async5.js",
+      "hint": "`setInterval(fn, ms)` returns a handle; stop it with `clearInterval(handle)`.\n`setTimeout` returns a handle you can cancel with `clearTimeout(handle)`.\nFor debounce: every call clears the previous timeout and schedules a new one."
+    },
+    {
+      "name": "async6",
+      "path": "exercises/04_async/async6.js",
+      "hint": "Order: synchronous code first, then `process.nextTick` callbacks, then promise microtasks,\nthen the event loop phases: timers (`setTimeout 0`), I/O callbacks, then `setImmediate` (check phase).\nInside an I/O callback, `setImmediate` always runs before `setTimeout(0)`."
+    },
+    {
+      "name": "async7",
+      "path": "exercises/04_async/async7.js",
+      "hint": "Extend EventEmitter: `class Order extends EventEmitter` and call `super()` in the constructor.\n`this.emit('name', ...args)` notifies listeners; `on` listens forever, `once` only the first time.\nEmitting 'error' with no listener throws — so emit it only when it makes sense, and listen for it."
+    },
+    {
+      "name": "async8",
+      "path": "exercises/04_async/async8.js",
+      "hint": "`events.once(emitter, 'name')` returns a promise for the next event's arguments (as an array).\n`events.on(emitter, 'name')` returns an async iterator: `for await (const [value] of on(...))`."
+    },
+    {
+      "name": "files1",
+      "path": "exercises/05_files/files1.cjs",
+      "hint": "`__dirname` is the folder of the CURRENT FILE; `__filename` is its full path.\n`process.cwd()` is the folder the process was STARTED from — it can be anything.\nBuild paths to your own files from `__dirname`, never from cwd."
+    },
+    {
+      "name": "files2",
+      "path": "exercises/05_files/files2.js",
+      "hint": "`path.join` glues segments and normalizes `..`; `path.resolve` always returns an ABSOLUTE path.\n`path.basename(p, ext)`, `path.extname(p)`, `path.dirname(p)`, `path.parse(p)` and `path.format(obj)`.\nUse the `path` functions instead of string concatenation: separators differ on Windows."
+    },
+    {
+      "name": "files3",
+      "path": "exercises/05_files/files3.js",
+      "hint": "`fs/promises` has async versions of everything: `readFile`, `writeFile`, `appendFile`, `mkdtemp`...\nPass 'utf8' as encoding to get a string instead of a Buffer.\nUse `{ flag: 'wx' }` to make writeFile fail if the file already exists."
+    },
+    {
+      "name": "files4",
+      "path": "exercises/05_files/files4.js",
+      "hint": "`mkdir(dir, { recursive: true })` creates parents and doesn't fail if the folder exists.\n`readdir(dir, { withFileTypes: true })` gives Dirent objects with `.isFile()`, `.isDirectory()` and `.name`.\n`stat(file).size` is the size in bytes. `rm(dir, { recursive: true, force: true })` deletes a tree."
+    },
+    {
+      "name": "files5",
+      "path": "exercises/05_files/files5.js",
+      "hint": "Node has a built-in `glob` in `fs/promises`: `for await (const file of glob(pattern, { cwd })) { ... }`.\n`*` matches inside one folder, `**` matches any number of folders. `{a,b}` matches either.\nThe `glob` and `globby` npm packages offer the same idea with extra options (gitignore support...)."
+    },
+    {
+      "name": "files6",
+      "path": "exercises/05_files/files6.js",
+      "hint": "fs-extra adds handy helpers on top of fs: `outputJson(file, data)` creates missing folders,\n`readJson(file)` parses for you, `copy(src, dest)` copies whole trees, `pathExists(p)` returns a boolean."
+    },
+    {
+      "name": "files7",
+      "path": "exercises/05_files/files7.js",
+      "hint": "`fs.watch(path, callback)` calls back with `(eventType, filename)` on changes; it returns an FSWatcher.\n`fs/promises` also has `watch(path)`, an async iterator of `{ eventType, filename }` objects.\nLibraries like chokidar smooth out platform differences (duplicate events, recursive watching...)."
+    },
+    {
+      "name": "cli1",
+      "path": "exercises/06_cli/cli1.js",
+      "hint": "`process.argv` is [pathToNode, pathToScript, ...userArgs]. Slice off the first two.\n`util.parseArgs({ args, options: { name: { type: 'string', short: 'n' }, verbose: { type: 'boolean' } } })`\nreturns `{ values, positionals }` (add `allowPositionals: true` to accept positionals)."
+    },
+    {
+      "name": "cli2",
+      "path": "exercises/06_cli/cli2.js",
+      "hint": "`process.env` values are always strings (or undefined). Convert with Number() and fall back to a default.\nExit code 0 = success, anything else = failure. Prefer setting `process.exitCode = n` and letting the\nprocess finish naturally; `process.exit(n)` stops immediately (pending writes may be lost)."
+    },
+    {
+      "name": "cli3",
+      "path": "exercises/06_cli/cli3.js",
+      "hint": "Node can read .env files itself: `node --env-file=.env app.js` or `process.loadEnvFile(path)`,\nand `util.parseEnv(text)` parses the text without touching process.env.\nThe dotenv package does the same: `dotenv.parse(text)` or `dotenv.config({ path })`."
+    },
+    {
+      "name": "cli4",
+      "path": "exercises/06_cli/cli4.js",
+      "hint": "stdout is for the program's RESULT, stderr is for diagnostics (warnings, errors, progress).\nThat way `myprog > out.txt` still shows errors on screen. Use `stream.write(text)` on both.\n`readline.createInterface({ input })` is async-iterable line by line: `for await (const line of rl)`."
+    },
+    {
+      "name": "cli5",
+      "path": "exercises/06_cli/cli5.js",
+      "hint": "Define commands with `program.command('add').argument('<a>').argument('<b>').action((a, b, opts) => ...)`.\nOptions: `.option('-p, --precision <digits>', 'description', defaultValue)`.\nParse an array instead of process.argv with `program.parse(args, { from: 'user' })`."
+    },
+    {
+      "name": "cli6",
+      "path": "exercises/06_cli/cli6.js",
+      "hint": "Colors in the terminal are just ANSI escape codes: '\\x1b[31m' starts red, '\\x1b[39m' resets the color.\nWith chalk you chain styles: `chalk.green('ok')`, `chalk.bold.red('fail')`.\nNode has a built-in too: `util.styleText(['bold', 'red'], 'fail')`."
+    },
+    {
+      "name": "cli7",
+      "path": "exercises/06_cli/cli7.js",
+      "hint": "`readline/promises` gives you `rl.question(text)` which returns a promise for the answer.\nRe-ask in a loop until the answer is valid; always `rl.close()` at the end.\nPackages like inquirer and prompts build fancier prompts (lists, checkboxes) on the same idea."
+    },
+    {
+      "name": "cli8",
+      "path": "exercises/06_cli/cli8.js",
+      "hint": "filled = Math.round(width * ratio). Use '█'.repeat(filled) + '░'.repeat(width - filled).\nClamp the ratio between 0 and 1 so you never call repeat() with a negative number.\n'\\r' moves the cursor back to the start of the line, so the next write overwrites the bar."
+    },
+    {
+      "name": "quiz2",
+      "path": "exercises/06_cli/quiz2.js",
+      "hint": "Parse with util.parseArgs (allowPositionals). The first positional is the command.\nLoad: JSON.parse(await readFile(file)) — if ENOENT, start from []. Save: writeFile(file, JSON.stringify(todos)).\nReturn the exit code instead of calling process.exit: 0 on success, 1 on bad usage."
+    },
+    {
+      "name": "apis1",
+      "path": "exercises/07_apis/apis1.js",
+      "hint": "`res.statusCode = 200`, `res.setHeader('content-type', 'application/json')`, then `res.end(body)`.\nThe body must be a string or Buffer: use `JSON.stringify(...)`."
+    },
+    {
+      "name": "apis2",
+      "path": "exercises/07_apis/apis2.js",
+      "hint": "Route on `req.method` and `new URL(req.url, 'http://localhost').pathname`.\nThe request body arrives as a stream: `for await (const chunk of req) body += chunk;` then JSON.parse it.\n201 = Created, 400 = Bad Request, 404 = Not Found."
+    },
+    {
+      "name": "apis3",
+      "path": "exercises/07_apis/apis3.js",
+      "hint": "`fetch` only rejects on NETWORK errors. A 404 or 500 still resolves — check `res.ok` (status 200-299).\nSend JSON with `{ method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }`.\n`AbortSignal.timeout(ms)` as the `signal` option aborts slow requests."
+    },
+    {
+      "name": "apis4",
+      "path": "exercises/07_apis/apis4.js",
+      "hint": "`app.use(express.json())` parses JSON bodies into `req.body`.\nRoute params: `app.get('/books/:id', (req, res) => ...)` gives `req.params.id` (a string!).\nRespond with `res.json(data)` or `res.status(201).json(data)`."
+    },
+    {
+      "name": "apis5",
+      "path": "exercises/07_apis/apis5.js",
+      "hint": "A middleware is `(req, res, next) => { ...; next(); }`. Calling `next()` passes control to the next one.\nAn error handler has FOUR parameters: `(err, req, res, next)` and must be registered AFTER the routes.\nIn Express 5, a rejected promise in an async route is forwarded to the error handler automatically."
+    },
+    {
+      "name": "apis6",
+      "path": "exercises/07_apis/apis6.js",
+      "hint": "Fastify validates input with JSON Schema: `app.post(url, { schema: { body: {...} } }, handler)`.\nMake `name` required (`required: ['name']`) and `age` an integer with `minimum: 0`.\nReturn a value from the handler to send it; use `reply.code(201)` to change the status."
+    },
+    {
+      "name": "apis7",
+      "path": "exercises/07_apis/apis7.js",
+      "hint": "Hono uses Web standard Request/Response. Handlers get a context `c`: `c.json(data, status)`, `c.text(...)`.\nPath params: `c.req.param('name')`; query string: `c.req.query('lang')`.\n`app.request(path)` runs the app in-memory and returns a standard Response."
+    },
+    {
+      "name": "apis8",
+      "path": "exercises/07_apis/apis8.js",
+      "hint": "`jwt.sign(payload, secret, { expiresIn: '1h' })` creates a token; `jwt.verify(token, secret)` checks it\n(it THROWS if the signature is wrong or the token expired).\nThe client sends it as `Authorization: Bearer <token>`. Read it with `req.get('authorization')`."
+    },
+    {
+      "name": "running1",
+      "path": "exercises/08_keep_running/running1.js",
+      "hint": "`node --watch app.js` restarts on changes to the files your app imports (built into Node.js).\n`--watch-path=./src` watches a folder instead. nodemon is the older npm package that does the same:\n`nodemon app.js`, configured through nodemon.json (e.g. { \"watch\": [\"src\"], \"ext\": \"js,json\" })."
+    },
+    {
+      "name": "templates1",
+      "path": "exercises/09_templates/templates1.js",
+      "hint": "EJS tags: `<%= value %>` prints (HTML-escaped), `<% code %>` runs JavaScript without printing.\n`ejs.render(template, data)` renders a string; `ejs.renderFile(path, data)` renders a file (returns a promise)."
+    },
+    {
+      "name": "templates2",
+      "path": "exercises/09_templates/templates2.js",
+      "hint": "Pug uses indentation instead of closing tags: `ul` then indented `li= item`.\n`tag= expression` outputs an escaped value; `#{expr}` interpolates inside text; `each x in list` loops.\nAttributes go in parentheses: `a(href=url)= label`."
+    },
+    {
+      "name": "templates3",
+      "path": "exercises/09_templates/templates3.js",
+      "hint": "`<%- value %>` prints RAW HTML; `<%= value %>` escapes it (`<` becomes `&lt;`).\nOnly use raw output for HTML you produced yourself, never for user input.\nIn Express: `app.set('view engine', 'ejs')` and `res.render('view', data)` (or `app.engine(...)` for others)."
+    },
+    {
+      "name": "db1",
+      "path": "exercises/10_databases/db1.js",
+      "hint": "`db.exec(sql)` runs statements without results. `db.prepare(sql)` returns a statement with\n`.run(...params)` (insert/update), `.get(...params)` (one row) and `.all(...params)` (all rows).\n`run()` returns `{ changes, lastInsertRowid }`."
+    },
+    {
+      "name": "db2",
+      "path": "exercises/10_databases/db2.js",
+      "hint": "Never build SQL by concatenating user input. Use placeholders: `?` (positional) or `:name` (named),\nand pass the values separately to `.all()`/`.get()`/`.run()`. The driver sends them as data, not code."
+    },
+    {
+      "name": "db3",
+      "path": "exercises/10_databases/db3.js",
+      "hint": "Wrap related writes in a transaction: `BEGIN`, then `COMMIT` if all succeed or `ROLLBACK` on any error.\nUse try/catch: `db.exec('BEGIN')` ... `db.exec('COMMIT')`; in catch: `db.exec('ROLLBACK')` and rethrow."
+    },
+    {
+      "name": "db4",
+      "path": "exercises/10_databases/db4.js",
+      "hint": "An ORM/query builder generates SQL from objects. Build `WHERE a = ? AND b = ?` from Object.keys(where),\nand pass Object.values(where) as the parameters. Never interpolate VALUES into the SQL string.\nColumn names can't be parameters, so only allow keys you know (here: the `columns` list)."
+    },
+    {
+      "name": "quiz3",
+      "path": "exercises/10_databases/quiz3.js",
+      "hint": "Create the table once at startup. Use prepared statements with `?` placeholders for every value.\n`run()` returns `lastInsertRowid` (a number or bigint — wrap it in Number()). `get()` returns undefined when nothing matches.\nExpress: `app.use(express.json())`, `req.params.id`, `res.status(201).json(...)`, `res.status(204).end()`."
+    },
+    {
+      "name": "testing1",
+      "path": "exercises/11_testing/testing1.js",
+      "hint": "`assert.equal` uses ===, so two different objects are never equal. `assert.deepEqual` compares contents.\n`assert.throws(fn, expected)` for sync errors; `await assert.rejects(promise, expected)` for async ones.\n`assert.match(string, regex)` checks a string against a pattern."
+    },
+    {
+      "name": "testing2",
+      "path": "exercises/11_testing/testing2.js",
+      "hint": "`describe` groups tests; `it` is an alias of `test`. Hooks: `before`/`after` run once per suite,\n`beforeEach`/`afterEach` run around every test.\nHere each test must start with a FRESH cart, so create it in `beforeEach`."
+    },
+    {
+      "name": "testing3",
+      "path": "exercises/11_testing/testing3.js",
+      "hint": "`mock.fn(impl)` creates a spy: check `spy.mock.callCount()` and `spy.mock.calls[0].arguments`.\n`mock.method(object, 'name', impl)` replaces a method for the duration of the test.\n`mock.timers.enable({ apis: ['setTimeout'] })` + `mock.timers.tick(ms)` makes time move instantly."
+    },
+    {
+      "name": "logging1",
+      "path": "exercises/12_logging/logging1.js",
+      "hint": "Compare level priorities: debug(10) < info(20) < warn(30) < error(40). Skip anything below the minimum.\nStructured logs are one JSON object per line: easy to search and ship to log tools.\nWrite errors and warnings to stderr, the rest to stdout."
+    },
+    {
+      "name": "logging2",
+      "path": "exercises/12_logging/logging2.js",
+      "hint": "`winston.createLogger({ level, format, transports })`. `format.json()` prints JSON;\ncombine formats with `format.combine(format.label({ label }), format.json())`.\n`new winston.transports.Stream({ stream })` writes to any writable stream."
+    },
+    {
+      "name": "logging3",
+      "path": "exercises/12_logging/logging3.js",
+      "hint": "morgan is Express middleware that logs one line per request: `app.use(morgan(format, { stream }))`.\nFormats can be presets ('tiny', 'combined') or a custom string of tokens: ':method :url :status'."
+    },
+    {
+      "name": "threads1",
+      "path": "exercises/13_threads/threads1.js",
+      "hint": "`execFile(cmd, args)` (promisified) resolves with `{ stdout, stderr }` once the process exits.\n`spawn(cmd, args)` streams output as it happens; listen to `child.stdout.on('data')` and the 'close' event.\n`fork(modulePath)` starts another Node.js process with an IPC channel: `child.send(msg)` / `child.on('message')`."
+    },
+    {
+      "name": "threads2",
+      "path": "exercises/13_threads/threads2.js",
+      "hint": "In the worker: `parentPort.postMessage(result)`; read the input from `workerData`.\nIn the main thread: `new Worker(code, { eval: true, workerData })`, then wait for the 'message' event\n(`events.once(worker, 'message')` returns a promise of `[message]`)."
+    },
+    {
+      "name": "threads3",
+      "path": "exercises/13_threads/threads3.js",
+      "hint": "In the primary process, call `cluster.fork()` once per worker you want.\nWorkers are separate processes running the SAME script; `cluster.isPrimary` tells them apart.\nWorkers can share one server port: the primary hands out incoming connections."
+    },
+    {
+      "name": "streams1",
+      "path": "exercises/14_streams/streams1.js",
+      "hint": "Every readable stream is an async iterable: `for await (const chunk of stream) { ... }`.\n`Readable.from(iterable)` turns an array or a generator into a stream.\n`fs.createReadStream(file, { highWaterMark })` reads a file in chunks of that many bytes."
+    },
+    {
+      "name": "streams2",
+      "path": "exercises/14_streams/streams2.js",
+      "hint": "`new Transform({ transform(chunk, encoding, callback) { callback(null, output) } })`.\n`pipeline(source, ...transforms, destination)` from 'node:stream/promises' connects them,\nhandles backpressure and destroys every stream if one fails."
+    },
+    {
+      "name": "streams3",
+      "path": "exercises/14_streams/streams3.js",
+      "hint": "Chain: createReadStream(src) -> zlib.createGzip() -> createWriteStream(dest), all inside `pipeline`.\nDecompress with zlib.createGunzip(). Streams keep memory flat even for gigabyte files."
+    },
+    {
+      "name": "debugging1",
+      "path": "exercises/15_debugging/debugging1.js",
+      "hint": "`node --inspect app.js` opens a debugger port (chrome://inspect in Chrome, or VS Code \"Attach\").\n`--inspect-brk` also pauses on the first line. A `debugger;` statement pauses there when a debugger is attached.\n`node inspect app.js` starts the built-in terminal debugger."
+    },
+    {
+      "name": "debugging2",
+      "path": "exercises/15_debugging/debugging2.js",
+      "hint": "Leak #1: an unbounded cache. Evict the oldest entry once it holds `max` items\n(a Map remembers insertion order: `map.keys().next().value` is the oldest key).\nLeak #2: a listener added on every request and never removed. Remove it when done (`emitter.off`), or use `once`."
+    },
+    {
+      "name": "debugging3",
+      "path": "exercises/15_debugging/debugging3.js",
+      "hint": "`performance.mark(name)` records a timestamp; `performance.measure(name, startMark, endMark)`\nreturns a PerformanceMeasure with a `.duration` in milliseconds.\n`performance.timerify(fn)` wraps a function so each call is measured (APM tools do this automatically)."
+    },
+    {
+      "name": "builtins1",
+      "path": "exercises/16_builtins/builtins1.js",
+      "hint": "The `os` module describes the machine: `os.platform()`, `os.availableParallelism()`, `os.totalmem()`,\n`os.tmpdir()`, `os.homedir()`, `os.EOL` (line ending: '\\n' on Linux/macOS, '\\r\\n' on Windows)."
+    },
+    {
+      "name": "builtins2",
+      "path": "exercises/16_builtins/builtins2.js",
+      "hint": "Hash: `crypto.createHash('sha256').update(text).digest('hex')`. IDs: `crypto.randomUUID()`.\nPasswords need a SLOW, salted hash: `crypto.scryptSync(password, salt, 64)` with `salt = crypto.randomBytes(16)`.\nCompare secrets with `crypto.timingSafeEqual(a, b)` so attackers can't learn anything from timing."
+    },
+    {
+      "name": "builtins3",
+      "path": "exercises/16_builtins/builtins3.js",
+      "hint": "`new URL(input, base)` parses URLs: `.hostname`, `.pathname`, `.searchParams.get(name)`.\n`url.searchParams.set(k, v)` / `.append(k, v)` edits the query string with proper encoding."
+    },
+    {
+      "name": "builtins4",
+      "path": "exercises/16_builtins/builtins4.js",
+      "hint": "`Buffer.from(text, 'utf8')` / `buf.toString('base64')` / `Buffer.from(b64, 'base64')`.\n`buf.length` is the number of BYTES, which differs from the string length for non-ASCII characters.\n`util.inspect(obj, { depth: null })` prints nested objects fully; `util.format('%s=%d', 'a', 1)` formats strings."
+    }
+  ]
+}
